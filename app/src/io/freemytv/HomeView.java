@@ -1769,11 +1769,12 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
             float fMeasureText = this.clockWeather.measureText(strCondition);
             float fMeasureText2 = this.clockWeather.measureText(str);
             float f5 = f - ((((f3 + f4) + fMeasureText2) + f4) + fMeasureText);
-            Symbols.draw(getContext(), canvas, strWeather, f5 + (f3 / 2.0f), this.k * 386.0f, f3, this.clockWeather.getColor());
+            // Centered a little higher than the text: the rain and snow icons hang below and touched the high/low line.
+            Symbols.draw(getContext(), canvas, strWeather, f5 + (f3 / 2.0f), this.k * 380.0f, f3, this.clockWeather.getColor());
             float f6 = f5 + f3 + f4;
             canvas.drawText(str, f6, this.k * 396.0f, this.clockWeather);
             canvas.drawText(strCondition, f6 + fMeasureText2 + f4, this.k * 396.0f, this.clockWeather);
-            canvas.drawText(this.highLow, f, this.k * 428.0f, this.clockWeatherDetail);
+            canvas.drawText(this.highLow, f, this.k * 436.0f, this.clockWeatherDetail);
         }
     }
 
