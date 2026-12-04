@@ -149,6 +149,8 @@ final class Spanish {
             case "Bluetooth": return "Bluetooth";
             case "Neon waves": return "Ondas de neón";
             case "Sunset lake": return "Lago al atardecer";
+            case "Blood moon": return "Luna de sangre";
+            case "Ring world": return "Mundo anillo";
             case "Storage": return "Almacenamiento";
             case "Optimize": return "Optimizar";
             case "Enabled": return "Activado";

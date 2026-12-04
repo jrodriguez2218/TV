@@ -183,6 +183,13 @@ final class Russian {
             case "Northern lights": return "Северное сияние";
             case "Personalization": return "Персонализация";
             case "Neon waves": return "Неоновые волны";
+            case "Starry cabin": return "Домик под звёздами";
+            case "Crimson samurai": return "Багровый самурай";
+            case "Spartan": return "Спартанец";
+            case "Neon city": return "Неоновый город";
+            case "Sunset lake": return "Озеро на закате";
+            case "Blood moon": return "Кровавая луна";
+            case "Ring world": return "Мир-кольцо";
             case "Automatic rotation": return "Автоматическая смена";
             case "Interval": return "Интервал";
             case " minutes": return " мин.";

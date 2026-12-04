@@ -568,7 +568,7 @@ public class SettingsActivity extends Activity {
             return screen == SAVER_WALLPAPER ? Wallpaper.SCREENSAVER_COUNT : Wallpaper.HOME_COUNT;
         }
 
-        /** Cards fill the width: three big ones for the screensaver, five for the home screen. */
+        /** Cards fill the width: three big ones for the screensaver; the home screen's seven scroll. */
         private float cardW() {
             return screen == SAVER_WALLPAPER ? 236 : 240;
         }
@@ -590,7 +590,9 @@ public class SettingsActivity extends Activity {
                 case 1: return Ui.tr("Samurai carmesim", "Crimson samurai");
                 case 2: return Ui.tr("Espartano", "Spartan");
                 case 3: return Ui.tr("Cidade neon", "Neon city");
-                default: return Ui.tr("Lago ao entardecer", "Sunset lake");
+                case 4: return Ui.tr("Lago ao entardecer", "Sunset lake");
+                case 5: return Ui.tr("Lua de sangue", "Blood moon");
+                default: return Ui.tr("Mundo anel", "Ring world");
             }
         }
 

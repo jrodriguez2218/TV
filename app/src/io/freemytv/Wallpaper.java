@@ -12,14 +12,15 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /**
- * The photo wallpapers (assets/backgrounds): five for the home screen, three for the screensaver. Prefs keeps the
+ * The photo wallpapers (assets/backgrounds): seven for the home screen, three for the screensaver. Prefs keeps the
  * choice and the automatic rotation. Home and screensaver keep a slot each, so switching between them never decodes
  * a full-screen JPEG while drawing.
  */
 final class Wallpaper {
     private Wallpaper() {}
 
-    static final String[] HOME_IDS = {"cabin_lake", "samurai_autumn", "spartan_ring", "neon_city", "sunset_lake"};
+    static final String[] HOME_IDS = {"cabin_lake", "samurai_autumn", "spartan_ring", "neon_city", "sunset_lake",
+            "samurai_moon", "space_world"};
     static final String[] SCREENSAVER_IDS = {"aurora", "galaxy_beach", "neon_waves"};
     static final int HOME_COUNT = HOME_IDS.length;
     static final int SCREENSAVER_COUNT = SCREENSAVER_IDS.length;

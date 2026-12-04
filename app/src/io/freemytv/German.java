@@ -149,6 +149,13 @@ final class German {
             case "Northern lights": return "Nordlichter";
             case "Personalization": return "Personalisierung";
             case "Neon waves": return "Neonwellen";
+            case "Starry cabin": return "Sternenhütte";
+            case "Crimson samurai": return "Purpurner Samurai";
+            case "Spartan": return "Spartaner";
+            case "Neon city": return "Neonstadt";
+            case "Sunset lake": return "See im Abendrot";
+            case "Blood moon": return "Blutmond";
+            case "Ring world": return "Ringwelt";
             case "Automatic rotation": return "Automatischer Wechsel";
             case "Interval": return "Intervall";
             case " minutes": return " Minuten";
