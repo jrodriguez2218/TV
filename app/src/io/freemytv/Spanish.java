@@ -79,6 +79,15 @@ final class Spanish {
             case "The TV was updated; Free My TV is still on.": return "El TV se actualizó; Free My TV sigue activo.";
             case "Connecting…": return "Conectando…";
             case "Accept “Allow USB debugging?” on the TV (tick “Always allow”).": return "Acepta “¿Permitir depuración USB?” en el TV (marca “Permitir siempre”).";
+            case "debugging is off on the TV (port 5555 closed)": return "la depuración está apagada en la TV (puerto 5555 cerrado)";
+            case "debugging permission wasn't accepted on the TV": return "no se aceptó el permiso de depuración en la TV";
+            case "the TV's ADB didn't respond": return "el ADB de la TV no respondió";
+            case "the TV asked for TLS (wireless debugging); use USB debugging": return "la TV pidió TLS (depuración inalámbrica); usa la depuración USB";
+            case "unexpected reply from ADB": return "respuesta inesperada del ADB";
+            case "the TV rejected the app's key": return "la TV rechazó la clave de la app";
+            case "ADB refused the command": return "el ADB rechazó el comando";
+            case "invalid ADB message": return "mensaje de ADB no válido";
+            case "ADB message too large": return "mensaje de ADB demasiado grande";
             case "Free My TV's home screen ran into a problem.\nGoing back to the TV's original home screen…": return "La pantalla de inicio de Free My TV tuvo un problema.\nVolviendo a la pantalla original del TV…";
             // Home Settings, Shelf and Remote Buttons (#15, #16, #17)
             case "Language": return "Idioma";

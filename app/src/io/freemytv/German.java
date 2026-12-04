@@ -81,6 +81,15 @@ final class German {
             case "The TV was updated; Free My TV is still on.": return "Der Fernseher wurde aktualisiert; Free My TV ist weiter aktiv.";
             case "Connecting…": return "Verbindung wird hergestellt…";
             case "Accept “Allow USB debugging?” on the TV (tick “Always allow”).": return "Am Fernseher „USB-Debugging zulassen?“ bestätigen („Immer zulassen“ ankreuzen).";
+            case "debugging is off on the TV (port 5555 closed)": return "Debugging ist am Fernseher aus (Port 5555 geschlossen)";
+            case "debugging permission wasn't accepted on the TV": return "Debugging wurde am Fernseher nicht erlaubt";
+            case "the TV's ADB didn't respond": return "das ADB des Fernsehers hat nicht geantwortet";
+            case "the TV asked for TLS (wireless debugging); use USB debugging": return "der Fernseher verlangt TLS (kabelloses Debugging); USB-Debugging verwenden";
+            case "unexpected reply from ADB": return "unerwartete Antwort von ADB";
+            case "the TV rejected the app's key": return "der Fernseher hat den Schlüssel der App abgelehnt";
+            case "ADB refused the command": return "ADB hat den Befehl abgelehnt";
+            case "invalid ADB message": return "ungültige ADB-Nachricht";
+            case "ADB message too large": return "ADB-Nachricht zu groß";
             case "Free My TV's home screen ran into a problem.\nGoing back to the TV's original home screen…": return "Der Startbildschirm von Free My TV hatte ein Problem.\nZurück zum ursprünglichen Startbildschirm…";
             case "the TV's first setup saved the Wi-Fi, and turning it off would erase those networks. "
                     + "In Settings → Network & Internet, forget the network and connect again (networks out of range don't "
