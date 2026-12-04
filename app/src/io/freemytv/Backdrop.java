@@ -49,6 +49,29 @@ final class Backdrop {
         nightImage = night == null ? null : Bitmap.createBitmap(night, FW, FH, Bitmap.Config.ARGB_8888);
     }
 
+    /**
+     * The home wallpaper seen through the glass: the frosted and glass versions, lightened by day and darkened at
+     * night, without the cards. src is a copy: it gets recycled.
+     */
+    static Backdrop wallpaper(Bitmap src) {
+        Bitmap out = Bitmap.createBitmap(W / 2, H / 2, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(out);
+        float scale = Math.max((float) out.getWidth() / src.getWidth(), (float) out.getHeight() / src.getHeight());
+        float sw = src.getWidth() * scale, sh = src.getHeight() * scale;
+        c.drawBitmap(src, null, new RectF((out.getWidth() - sw) / 2, (out.getHeight() - sh) / 2,
+                (out.getWidth() + sw) / 2, (out.getHeight() + sh) / 2), new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG));
+        src.recycle();
+        int[] frost = reduce(out, FW, FH, 3, 3);
+        int[] glass = reduce(out, GW, GH, 2, 2);
+        out.recycle();
+        // Less white than a movie's backdrop: the photo is the design here, so its colors stay in the glass.
+        int[] light = whiten(frost.clone(), 0.62f);
+        int[] lightGlass = whiten(glass.clone(), 0.5f);
+        int[] night = darken(frost.clone(), 0.7f);
+        int[] nightGlass = darken(glass, 0.5f);
+        return new Backdrop(null, frost, null, null, null, light, lightGlass, night, nightGlass);
+    }
+
     static Backdrop make(Bitmap src, boolean forLight) {
         Bitmap out = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);

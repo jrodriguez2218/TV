@@ -57,6 +57,17 @@ final class Wallpaper {
         return full(c, HOME, file(HOME_IDS[Math.floorMod(Prefs.wallpaperIndex(), HOME_COUNT)]));
     }
 
+    /** The home photo already in memory (the previous one while the new one loads), or null: never decodes. */
+    static synchronized Bitmap loaded() {
+        Bitmap b = full[HOME];
+        return b != null && !b.isRecycled() ? b : null;
+    }
+
+    /** True when the chosen home photo is the one in memory. */
+    static synchronized boolean homeReady() {
+        return loaded() != null && file(HOME_IDS[Math.floorMod(Prefs.wallpaperIndex(), HOME_COUNT)]).equals(fullPath[HOME]);
+    }
+
     static Bitmap screensaver(Context c) {
         return full(c, SCREENSAVER, file(SCREENSAVER_IDS[Math.floorMod(Prefs.screensaverIndex(), SCREENSAVER_COUNT)]));
     }
@@ -91,7 +102,7 @@ final class Wallpaper {
         if (b != null && !b.isRecycled() && path.equals(fullPath[slot])) return b;
         Bitmap fresh = decode(c, path, 1920, 1080);
         if (fresh == null) return b != null && !b.isRecycled() ? b : null;
-        if (b != null && !b.isRecycled()) b.recycle();
+        // Not recycled: the screen may still be drawing it. The garbage collector frees it.
         full[slot] = fresh;
         fullPath[slot] = path;
         if (slot == HOME) measureClockArea(fresh);

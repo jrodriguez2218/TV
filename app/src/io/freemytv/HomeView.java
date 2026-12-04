@@ -398,6 +398,8 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
     private ColorFilter veilFilter;
     private int w;
     private int wallpaperIndex;
+    /** The glass made from the home wallpaper: the photo behind the panels is always the wallpaper. */
+    private Backdrop wallBackdrop;
     /** Wallpaper.clockToneVersion the text on the photo was last colored for. */
     private int clockTone = -1;
     private final RectF weatherCard;
@@ -756,11 +758,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
                     HomeView.this.recs.refreshIfStale();
                     HomeView.this.checkNotices();
                     HomeView.this.updatePalette();
-                    int iWallpaperIndex = Prefs.wallpaperIndex();
-                    if (iWallpaperIndex != HomeView.this.wallpaperIndex) {
-                        HomeView.this.wallpaperIndex = iWallpaperIndex;
-                        HomeView.this.sky.invalidate();
-                    }
+                    HomeView.this.checkWallpaper();
                     if (Wallpaper.clockToneVersion != HomeView.this.clockTone) {
                         // The new photo was measured: the clock and the text on it take its colors.
                         HomeView.this.clockTone = Wallpaper.clockToneVersion;
@@ -2051,12 +2049,42 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
         canvas.drawText(TextUtils.ellipsize(pick.meta, this.fitPaint, fWidth, TextUtils.TruncateAt.END).toString(), rectF.left, rectF.bottom + (this.k * MARGIN), this.lCardMeta);
     }
 
+    /**
+     * When another wallpaper is chosen (or the rotation steps), it loads in the background, with its glass: the
+     * screen keeps the previous photo until both are ready, then the glass fades to the new one.
+     */
+    void checkWallpaper() {
+        int index = Prefs.wallpaperIndex();
+        if (index == this.wallpaperIndex) return;
+        this.wallpaperIndex = index;
+        final int wanted = index;
+        final Context c = getContext().getApplicationContext();
+        LOADER.execute(() -> {
+            Bitmap photo = Wallpaper.current(c);
+            Backdrop glass = null;
+            if (photo != null) {
+                try {
+                    glass = Backdrop.wallpaper(photo.copy(photo.getConfig(), false));
+                } catch (RuntimeException | OutOfMemoryError e) {
+                    AppLog.w("wallpaper glass: " + e);
+                }
+            }
+            final Backdrop ready = glass;
+            handler.post(() -> {
+                if (wanted != this.wallpaperIndex) return;   // another one was picked meanwhile
+                this.wallBackdrop = ready;
+                showBackdrop(ready);
+                this.sky.invalidate();
+            });
+        });
+    }
+
     private void drawLightSky(Canvas canvas) {
-        int iWallpaperIndex = Prefs.wallpaperIndex();
-        if (iWallpaperIndex != this.wallpaperIndex) {
-            this.wallpaperIndex = iWallpaperIndex;
-        }
-        Wallpaper.cover(canvas, Wallpaper.current(getContext()), this.screen, this.tmp, this.imagePaint);
+        checkWallpaper();
+        Bitmap photo = Wallpaper.loaded();
+        // Only the very first frame can find nothing loaded yet: then it waits for the photo once.
+        if (photo == null) photo = Wallpaper.current(getContext());
+        Wallpaper.cover(canvas, photo, this.screen, this.tmp, this.imagePaint);
         float fClamp = Ui.clamp(this.drawer.value) * 0.35f;
         if (fClamp > 0.001f) {
             this.fill.setShader(null);
@@ -4044,6 +4072,8 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
     }
 
     private void showBackdrop(Backdrop backdrop) {
+        // A movie's image is never behind the glass on this design: the wallpaper is.
+        if (this.wallBackdrop != null) backdrop = this.wallBackdrop;
         if (backdrop == this.bgTo) {
             return;
         }
@@ -4993,6 +5023,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
                 tvInputManager.unregisterCallback(this.inputCallback);
             }
             Wallpaper.release();
+            this.wallpaperIndex = -1;   // loads again (with its glass) when the screen comes back
         }
     }
 
